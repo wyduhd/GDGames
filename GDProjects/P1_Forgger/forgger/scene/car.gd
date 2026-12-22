@@ -1,19 +1,17 @@
 extends Area2D
 
-var direction = Vector2.LEFT
-var speed = 100
+#var direcation = Vector2.LEFT  # 定义一个向左的向量
+var direcation:Vector2 = Vector2.LEFT  # 定义一个向左的向量
+var speed = 120  # 定义一个车辆的速度
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if position.x < 0:  # 如果出生在屏幕左边，也就是x小于0，则将方向向量中的x设置为正，从左向右动
-		direction.x = 1
-		$Sprite2D.flip_h = true
+	if position.x < 0:
+		$Sprite2D.flip_h = true  # 设置小车水平翻
+		direcation = Vector2.RIGHT
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position += direction * speed * delta
+	position += direcation * speed * delta
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	queue_free()
+	queue_free()  # 销毁当前实例

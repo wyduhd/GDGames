@@ -1,0 +1,445 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://examples/timeline_handoff/timeline_demo.gd" id="1_director"]
+[ext_resource type="Script" path="res://examples/timeline_handoff/demo_player.gd" id="2_actor"]
+[ext_resource type="Texture2D" path="res://graphics/player/player_tileset.png" id="3_player"]
+[ext_resource type="Texture2D" path="res://graphics/map.png" id="4_map"]
+[ext_resource type="Texture2D" path="res://graphics/objects/box1.png" id="5_box"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
+atlas = ExtResource("3_player")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvbb"]
+atlas = ExtResource("3_player")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7e8"]
+atlas = ExtResource("3_player")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjaqi"]
+atlas = ExtResource("3_player")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvtld"]
+atlas = ExtResource("3_player")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
+atlas = ExtResource("3_player")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
+atlas = ExtResource("3_player")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh5ij"]
+atlas = ExtResource("3_player")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp4bs"]
+atlas = ExtResource("3_player")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_km82s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2vtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fvbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2vtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml7e8")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjaqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvtld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjaqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct4mp")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh5ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp4bs")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(8, 9)
+
+[sub_resource type="RectangleShape2D" id="Shape_horizontal"]
+size = Vector2(400, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_vertical"]
+size = Vector2(16, 656)
+
+[sub_resource type="RectangleShape2D" id="Shape_box"]
+size = Vector2(14, 12)
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.025, 0.047, 0.075, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.35, 0.4, 0.7)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.15, 0.18, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.58, 0.57, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_button_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.28, 0.29, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.94, 0.76, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_button_disabled"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.09, 0.12, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_bg"]
+bg_color = Color(0.12, 0.2, 0.24, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_fill"]
+bg_color = Color(0.53, 0.94, 0.76, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="Animation" id="Animation_cinematic"]
+resource_name = "cinematic"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:sequence_intent")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.2, 3.35, 5),
+"transitions": PackedFloat32Array(1, -2, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -0.55), Vector2(0, -0.55), Vector2(0.2, -0.5), Vector2(0.2, -0.5), Vector2(0.2, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:shot_weight")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.2, 5),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/keys = {
+"times": PackedFloat32Array(3.35),
+"values": [{"args": [], "method": &"release_control"}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_demo"]
+_data = {
+&"cinematic": SubResource("Animation_cinematic")
+}
+
+[node name="TimelineDemo" type="Node2D"]
+script = ExtResource("1_director")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Background" type="Sprite2D" parent="World"]
+z_index = -10
+texture = ExtResource("4_map")
+
+[node name="Player" type="CharacterBody2D" parent="World"]
+position = Vector2(0, 275)
+process_physics_priority = 10
+script = ExtResource("2_actor")
+
+[node name="Shadow" type="Polygon2D" parent="World/Player"]
+position = Vector2(0, 6)
+color = Color(0.025, 0.06, 0.08, 0.35)
+polygon = PackedVector2Array(-5, 0, -3, -2, 3, -2, 5, 0, 3, 2, -3, 2)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="World/Player"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_km82s")
+animation = &"up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player"]
+position = Vector2(0, -0.5)
+shape = SubResource("Shape_player")
+
+[node name="Camera2D" type="Camera2D" parent="World/Player"]
+zoom = Vector2(3.6, 3.6)
+limit_left = -192
+limit_top = -320
+limit_right = 192
+limit_bottom = 320
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
+process_callback = 0
+
+[node name="Crate" type="StaticBody2D" parent="World"]
+position = Vector2(-47, 155)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Crate"]
+texture_filter = 1
+texture = ExtResource("5_box")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Crate"]
+shape = SubResource("Shape_box")
+
+[node name="Bounds" type="StaticBody2D" parent="World"]
+
+[node name="Left" type="CollisionShape2D" parent="World/Bounds"]
+position = Vector2(-200, 0)
+shape = SubResource("Shape_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="World/Bounds"]
+position = Vector2(200, 0)
+shape = SubResource("Shape_vertical")
+
+[node name="Top" type="CollisionShape2D" parent="World/Bounds"]
+position = Vector2(0, -328)
+shape = SubResource("Shape_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="World/Bounds"]
+position = Vector2(0, 328)
+shape = SubResource("Shape_horizontal")
+
+[node name="Sequence" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_demo")
+}
+
+[node name="Letterbox" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Top" type="ColorRect" parent="Letterbox"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.03, 0.95)
+
+[node name="Bottom" type="ColorRect" parent="Letterbox"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.03, 0.95)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Overlay" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopShade" type="ColorRect" parent="HUD/Overlay"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 146.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.025, 0.047, 0.075, 0.88)
+
+[node name="Header" type="MarginContainer" parent="HUD/Overlay"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 25.0
+offset_right = -32.0
+offset_bottom = 125.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="HUD/Overlay/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Titles" type="VBoxContainer" parent="HUD/Overlay/Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Eyebrow" type="Label" parent="HUD/Overlay/Header/Row/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 0.94, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "FROGGER  /  TIMELINE STUDY"
+
+[node name="Title" type="Label" parent="HUD/Overlay/Header/Row/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.97, 0.95, 1)
+theme_override_font_sizes/font_size = 30
+text = "镜头未停，操作已开始"
+
+[node name="Subtitle" type="Label" parent="HUD/Overlay/Header/Row/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.75, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+text = "同一个主角，同一片世界。让演出自然交到你手里。"
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/Overlay/Header/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="Replay" type="Button" parent="HUD/Overlay/Header/Row/Buttons"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.87, 0.96, 0.93, 1)
+theme_override_colors/font_disabled_color = Color(0.35, 0.43, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/pressed = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_disabled")
+text = "重播演出  R"
+
+[node name="Skip" type="Button" parent="HUD/Overlay/Header/Row/Buttons"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.87, 0.96, 0.93, 1)
+theme_override_colors/font_disabled_color = Color(0.35, 0.43, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/pressed = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_disabled")
+text = "跳过  Space"
+
+[node name="BottomPanel" type="PanelContainer" parent="HUD/Overlay"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -172.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Overlay/BottomPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 16
+
+[node name="Details" type="VBoxContainer" parent="HUD/Overlay/BottomPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Stage" type="Label" parent="HUD/Overlay/BottomPanel/Margin/Details"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "01  /  剧情演出"
+
+[node name="Description" type="Label" parent="HUD/Overlay/BottomPanel/Margin/Details"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.91, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "主角自动走向街口，镜头缓慢靠近。"
+
+[node name="Progress" type="ProgressBar" parent="HUD/Overlay/BottomPanel/Margin/Details"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_progress_bg")
+theme_override_styles/fill = SubResource("Style_progress_fill")
+max_value = 5.0
+step = 0.001
+show_percentage = false
+
+[node name="Keys" type="Label" parent="HUD/Overlay/BottomPanel/Margin/Details"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.68, 0.71, 1)
+theme_override_font_sizes/font_size = 14
+text = "WASD / 方向键  移动     ·     R  重播     ·     空格  跳过     ·     可提前按住方向键等待接管"

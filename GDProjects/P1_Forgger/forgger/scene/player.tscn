@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c02vqba3c7phs" path="res://graphics/player/player_tileset.png" id="2_hjaqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km82s"]
-size = Vector2(12, 12)
+size = Vector2(8, 9)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
 atlas = ExtResource("2_hjaqi")
@@ -18,19 +18,19 @@ region = Rect2(16, 16, 16, 16)
 atlas = ExtResource("2_hjaqi")
 region = Rect2(16, 32, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fvtld"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjaqi"]
 atlas = ExtResource("2_hjaqi")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvtld"]
 atlas = ExtResource("2_hjaqi")
 region = Rect2(0, 16, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
 atlas = ExtResource("2_hjaqi")
 region = Rect2(0, 32, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hjaqi"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
 atlas = ExtResource("2_hjaqi")
 region = Rect2(32, 0, 16, 16)
 
@@ -63,16 +63,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_hjaqi")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_fvtld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjaqi")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ct4mp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fvtld")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s4jxa")
 }],
 "loop": 1,
 "name": &"left",
@@ -80,13 +80,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hjaqi")
+"texture": SubResource("AtlasTexture_s4jxa")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oh5ij")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hjaqi")
+"texture": SubResource("AtlasTexture_s4jxa")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hp4bs")
@@ -96,10 +96,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1680024608]
+[node name="Player" type="CharacterBody2D" unique_id=1459120352]
+collision_layer = 2
+collision_mask = 13
 script = ExtResource("1_hjaqi")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=85308718]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=435494383]
 zoom = Vector2(4, 4)
 limit_left = -192
 limit_top = -320
@@ -108,12 +110,12 @@ limit_bottom = 320
 position_smoothing_enabled = true
 position_smoothing_speed = 20.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1903089334]
-position = Vector2(0, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1348969483]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_km82s")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1571241668]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1634645664]
 sprite_frames = SubResource("SpriteFrames_km82s")
-animation = &"left"
-autoplay = "left"
-frame_progress = 0.65438557
+animation = &"down"
+autoplay = "down"
+frame_progress = 0.71747786
