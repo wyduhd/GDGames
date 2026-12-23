@@ -1,9 +1,10 @@
 # AI 助手工作约定
 
-本仓库是多项目 Godot 学习工作区。执行代码或文档任务前，先阅读 [开发规范](docs/DEVELOPMENT_GUIDE.md) 和目标项目的 `README.md`。
+本仓库是多项目 Godot 学习工作区。回答项目问题、修改代码或编写文档前，先阅读 [开发规范](docs/DEVELOPMENT_GUIDE.md) 和目标项目的 `README.md`。问答方式见开发规范第 3 节。
 
-- 先确定目标项目。当前第一个项目是 `GDProjects/P1_Forgger/`，Godot 工程入口是 `GDProjects/P1_Forgger/forgger/project.godot`。
+- 默认用中文交流。优先依据用户指定的项目和当前上下文，未指定且没有其他线索时默认使用 [P1_Forgger](GDProjects/P1_Forgger/README.md)，工程入口是 `GDProjects/P1_Forgger/forgger/project.godot`。
+- 用户可以直接发截图、代码、报错或现象描述。先从仓库核对相关场景和脚本，只追问影响判断的缺失信息。提问时以讲解为主，要求实现或修复时再改工程并验证。
 - `GameResources/` 存放多来源的通用资源；项目内使用的资源应进入对应工程，避免绝对路径依赖。不要混淆 `P1_Forgger/课程素材/` 与通用资源库。
-- 回答游戏设计、逻辑实现或 Godot 功能问题时，给出与目标项目相符的最小实例、原理与验证步骤；可复用的解答写入 `docs/examples/`。
+- 回答游戏设计、逻辑实现或 Godot 功能问题时，给出与目标项目相符的最小实例、原理与验证步骤。可复用的解答写入 `docs/examples/` 并更新 [实例索引](docs/examples/README.md)。
 - 若一个 GDScript 文件的实现全部由 AI 设计，按规范在文件第一行和最后一行分别放置原样注释 `########## AI设计 #############` 与 `########## AI结束 #############`。AI 只参与部分代码时，不把整份文件标为 AI 设计。
 - 不凭代码风格推断旧代码作者，不批量补标现有脚本。新增项目或改变通用规则时，同步更新相应说明和索引。
