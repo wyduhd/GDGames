@@ -1,0 +1,112 @@
+{
+  "0f64ca655d5f895d945a7f556b1523e2d7b4df58": {
+    "title": "建立 Godot 游戏仓库",
+    "files": {
+      "README.md": ["仓库首页", "记录初始名称 Games_Godot 和游戏开发目标。"]
+    }
+  },
+  "3e20e0c0cfd05dab1f8407db401da4ceda8c2d7d": {
+    "title": "添加 GDProjects 占位文件",
+    "files": {
+      "GDProjects": ["GDProjects", "在仓库根目录添加只含一个空行的普通文件。"]
+    }
+  },
+  "e835c1781781127d3d516632623e8acf0832479b": {
+    "title": "移除 GDProjects 占位文件",
+    "files": {
+      "GDProjects": ["GDProjects", "释放同名路径，后续可以建立项目目录。"]
+    }
+  },
+  "9807c843dd43e6029dfe289a91756d065c2d7f1e": {
+    "title": "建立 GDProjects 项目目录",
+    "files": {
+      "GDProjects/README.md": ["项目说明", "在新目录中放入空白 README，预留项目索引位置。"]
+    }
+  },
+  "c8d4d3e4696099d9043f53b08b8e8336e2770850": {
+    "title": "记录通用游戏素材的用途和授权提醒",
+    "files": {
+      "GameResoures/README.md": ["原资源目录说明", "说明网络素材用于游戏开发，并提醒使用者关注商用权限。"]
+    }
+  },
+  "e5478f8be9ecea993d4652d8f96c7473a1ef7dd4": {
+    "title": "加入 Forgger 工程和课程素材",
+    "files": {
+      "GDProjects/forgger/project.godot": ["工程入口", "设置主场景、1280 × 720 视口、WASD、方向键和空格输入。"],
+      "GDProjects/forgger/scene/game.tscn": ["初始关卡", "布置边界、终点、玩家、树木、计时器和五个车辆生成点。"],
+      "GDProjects/forgger/scene/game.gd": ["车辆生成", "计时器触发后随机选取标记位置，将车辆实例加入 Objects。"],
+      "GDProjects/forgger/scene/player.gd": ["玩家控制", "读取方向输入，用 move_and_slide 移动角色，并按方向切换动画。"],
+      "GDProjects/forgger/scene/player.tscn": ["玩家场景", "将摄像机、碰撞形状和动画精灵挂到 CharacterBody2D。"],
+      "GDProjects/forgger/scene/car.gd": ["车辆移动", "按出生位置选择行驶方向，离开屏幕后释放车辆。"],
+      "GDProjects/forgger/scene/car.tscn": ["车辆场景", "使用 Area2D 和矩形碰撞形状，连接离屏通知。"],
+      "GDProjects/forgger/scene/tree.tscn": ["树木场景", "为树木添加静态物理体和碰撞形状。"]
+    }
+  },
+  "ed577a0d9f69837a4a0ab56609fa13433b93fad9": {
+    "title": "将工程和素材迁入 P1_Forgger",
+    "files": {
+      "GDProjects/P1_Forgger/forgger/project.godot": ["新工程入口", "工程和课程素材共 281 个文件原样迁入项目子目录。清单分别列出新旧路径。"],
+      "GDProjects/forgger/project.godot": ["旧工程入口", "原位置的入口已移走，打开工程时改选 P1_Forgger/forgger/project.godot。"]
+    }
+  },
+  "a7bd6be8bc813b9b5401db187c5668ec1cc3daf1": {
+    "title": "清理并忽略 Godot 和 macOS 缓存",
+    "files": {
+      ".gitignore": ["忽略规则", "排除各级 .godot 目录和 .DS_Store，避免编辑器缓存及 Finder 元数据再次进入版本库。"]
+    }
+  },
+  "7fae7ed9c40c49972c3da51d6743985b529b8a05": {
+    "title": "恢复玩家动画精灵的默认可见状态",
+    "files": {
+      "GDProjects/P1_Forgger/forgger/scene/player.tscn": ["玩家场景", "移除 AnimatedSprite2D 的 visible = false，加载场景时即可看到角色。"]
+    }
+  },
+  "d215f71715250d044ba60a1aa5e16b6fd3b499e1": {
+    "title": "统一双向车速并整理玩家脚本",
+    "files": {
+      "GDProjects/P1_Forgger/forgger/scene/car.gd": ["车辆移动", "用单位向量表示左右方向，将两侧车辆的速度统一为每秒 100 像素。"],
+      "GDProjects/P1_Forgger/forgger/scene/player.gd": ["玩家控制", "移除处理输入前的多余空行，保留原有移动逻辑。"]
+    }
+  },
+  "ccfd7897861634c84525d37983dd4757b9c8900e": {
+    "title": "更新 P1_Forgger 移动、碰撞和车辆生成，加入时间线演示与学习实例",
+    "files": {
+      "GDProjects/P1_Forgger/forgger/scene/player.gd": ["玩家移动", "将输入、动画和 move_and_slide 移至物理帧执行。"],
+      "GDProjects/P1_Forgger/forgger/scene/player.tscn": ["玩家场景", "默认朝下播放动画，缩小碰撞矩形并设置玩家碰撞层和掩码。"],
+      "GDProjects/P1_Forgger/forgger/scene/game.gd": ["关卡逻辑", "动态连接车辆的 body_entered 信号，遇到玩家时打印游戏结束提示。"],
+      "GDProjects/P1_Forgger/forgger/scene/game.tscn": ["关卡布局", "调整四周边界与物体位置，扩展至六个车辆生成点，终点改用 body_entered。"],
+      "GDProjects/P1_Forgger/forgger/scene/car.gd": ["车辆移动", "车速调至每秒 120 像素，左侧生成的车向右行驶并翻转贴图。"],
+      "GDProjects/P1_Forgger/forgger/scene/car.tscn": ["车辆场景", "将碰撞矩形从 22 × 15 缩小到 20 × 10，并上移检测区域。"],
+      "GDProjects/P1_Forgger/forgger/scene/tree.tscn": ["树木障碍", "将碰撞区域缩至树干底部，清空主动检测掩码。"],
+      "GDProjects/P1_Forgger/forgger/project.godot": ["工程配置", "更新主场景引用，命名地形、玩家、车辆和墙壁四个物理层。"],
+      "GDProjects/P1_Forgger/forgger/examples/timeline_handoff/timeline_demo.tscn": ["时间线演示", "在独立场景中演示交还操作后镜头继续移动的效果。"],
+      "GDProjects/P1_Forgger/forgger/examples/timeline_handoff/timeline_demo.gd": ["演出控制", "管理镜头、控制权交接、重播和跳过。"],
+      "GDProjects/P1_Forgger/forgger/examples/timeline_handoff/demo_player.gd": ["演示角色", "演出和键盘输入共用物理移动逻辑，切换时保留速度与动画状态。"],
+      "GDProjects/P1_Forgger/forgger/examples/timeline_handoff/README.md": ["演示操作", "列出 F6 启动方法、重播和跳过快捷键以及控制交接的验证步骤。"],
+      "docs/examples/README.md": ["实例索引", "汇总 20 篇 Godot 实例，覆盖移动、物理节点、信号与演出衔接。"],
+      "AGENTS.md": ["协作入口", "明确项目选择、资源位置和完整 AI 脚本的标记要求。"],
+      "docs/DEVELOPMENT_GUIDE.md": ["开发规范", "记录多项目约定、实例解答模板和代码验证流程。"],
+      "README.md": ["仓库首页", "介绍 GDGames 目录结构并链接项目与学习文档。"],
+      "GDProjects/README.md": ["项目索引", "列出首个学习项目 P1_Forgger 的工程入口。"],
+      "GDProjects/P1_Forgger/README.md": ["项目说明", "区分工程资源和原始课程素材，说明如何启动主场景。"],
+      "GameResources/README.md": ["通用资源库", "补充来源和授权记录要求，说明如何让项目独立运行。"],
+      "GameResoures/README.md": ["旧资源说明", "移除拼写有误的旧目录，资源说明迁至 GameResources。"]
+    }
+  },
+  "b3b3c3d36006440003a6c69d4686c2eba4cbc552": {
+    "title": "明确 Godot 问答约定和跨设备协作方式",
+    "files": {
+      "AGENTS.md": ["协作入口", "默认中文回答，未指定项目且没有其他线索时使用 P1_Forgger。"],
+      "README.md": ["换机指南", "给出克隆或拉取仓库后，如何让新会话读取项目约定的示例。"],
+      "docs/DEVELOPMENT_GUIDE.md": ["问答流程", "区分原理讲解、异常定位与工程修改，规定可复用实例的记录方式。"]
+    }
+  },
+  "b4e39c33f23f6e9225a344ef80db9d3bd3daaedc": {
+    "title": "约定 AI 逐文件总结变更并自动提交、推送到 GitHub",
+    "files": {
+      "AGENTS.md": ["协作入口", "完成修改和验证后默认提交并推送，允许用户当次另行指定。"],
+      "README.md": ["仓库首页", "说明换机后的 GitHub 认证要求及仅保留本地改动的方法。"],
+      "docs/DEVELOPMENT_GUIDE.md": ["提交流程", "增加逐文件核对、中文提交示例、远端哈希比对和未提交项报告要求。"]
+    }
+  }
+}
