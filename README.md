@@ -42,10 +42,11 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 
 <!-- versions:start -->
 
-**当前版本 [v0.1.2](https://github.com/wyduhd/GDGames/tree/v0.1.2)**
+**当前版本 [v0.2.0](https://github.com/wyduhd/GDGames/tree/v0.2.0)**
 
 | 版本 | 提交 | 提交日期 | 时间（UTC+8） | 变更主题 |
 | --- | --- | --- | --- | --- |
+| [**v0.2.0**](https://github.com/wyduhd/GDGames/tree/v0.2.0) | [`b570dfb`](https://github.com/wyduhd/GDGames/commit/b570dfb995ec78d45023e9a6858c001fd7af2947) | 2026-12-25 | 17:08:50 | 启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单 |
 | [**v0.1.2**](https://github.com/wyduhd/GDGames/tree/v0.1.2) | [`b4e39c3`](https://github.com/wyduhd/GDGames/commit/b4e39c33f23f6e9225a344ef80db9d3bd3daaedc) | 2026-12-23 | 12:45:19 | 约定 AI 逐文件总结变更并自动提交、推送到 GitHub |
 | [**v0.1.1**](https://github.com/wyduhd/GDGames/tree/v0.1.1) | [`b3b3c3d`](https://github.com/wyduhd/GDGames/commit/b3b3c3d36006440003a6c69d4686c2eba4cbc552) | 2026-12-23 | 10:17:24 | 明确 Godot 问答约定和跨设备协作方式 |
 | [**v0.1.0**](https://github.com/wyduhd/GDGames/tree/v0.1.0) | [`ccfd789`](https://github.com/wyduhd/GDGames/commit/ccfd7897861634c84525d37983dd4757b9c8900e) | 2026-12-22 | 16:34:27 | 更新 P1&#95;Forgger 移动、碰撞和车辆生成，加入时间线演示与学习实例 |
@@ -63,6 +64,23 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 ### 各版本变更清单
 
 <details open>
+<summary><strong>v0.2.0</strong>　启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单</summary>
+
+| 文档或文件 | 操作 | 核心内容 |
+| --- | --- | --- |
+| [自动更新流程](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/workflows/version-history.yml) | 新增 | main 收到推送或手动触发后，先运行测试，再一起推送首页同步提交与新标签。 |
+| [版本范围](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/version-history/config.json) | 新增 | 指定 wyduhd/GDGames 的 main 分支，从第一条提交开始编号。 |
+| [版本生成器](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/version-history/history.py) | 新增 | 按提交递增版本、保留已有标签，生成北京时间和逐文件快照，跳过机器人回写。 |
+| [自动化测试](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/version-history/test_history.py) | 新增 | 在临时仓库验证递增、合并、删除、标签冲突、重复发布和页面内容等行为。 |
+| [历史说明](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/version-history/notes.json) | 新增 | 依据原始差异补充 13 个中文主题，说明目录迁移、车速调整、碰撞和演示场景等变化。 |
+| [仓库首页](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/README.md) | 更新 | 添加版本导航、倒序版本表和可折叠的文件清单，默认展开最新版本。 |
+| [版本指南](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/.github/version-history/guide.md) | 新增 | 说明三段式递增规则、逐文件说明写法、历史订正及同步排查步骤。 |
+| [开发规范](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/docs/DEVELOPMENT_GUIDE.md) | 更新 | 更新中文提交示例与推送后验证步骤，区分项目标签和机器人同步提交。 |
+| [AI 协作入口](https://github.com/wyduhd/GDGames/blob/b570dfb995ec78d45023e9a6858c001fd7af2947/AGENTS.md) | 更新 | 要求按文件撰写 Change 说明，推送后核对首页与标签。 |
+
+</details>
+
+<details>
 <summary><strong>v0.1.2</strong>　约定 AI 逐文件总结变更并自动提交、推送到 GitHub</summary>
 
 | 文档或文件 | 操作 | 核心内容 |
