@@ -44,10 +44,11 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 
 <!-- versions:start -->
 
-**当前版本 [v0.2.1](https://github.com/wyduhd/GDGames/tree/v0.2.1)**
+**当前版本 [v0.2.2](https://github.com/wyduhd/GDGames/tree/v0.2.2)**
 
 | 版本 | 提交 | 提交日期 | 时间（UTC+8） | 变更主题 |
 | --- | --- | --- | --- | --- |
+| [**v0.2.2**](https://github.com/wyduhd/GDGames/tree/v0.2.2) | [`60d08d2`](https://github.com/wyduhd/GDGames/commit/60d08d20a03fc5b522d4c83531b023734aca7ba5) | 2026-12-25 | 17:51:43 | 明确「更新」拉取远端变更、「提交」推送本地成果 |
 | [**v0.2.1**](https://github.com/wyduhd/GDGames/tree/v0.2.1) | [`ebcdebc`](https://github.com/wyduhd/GDGames/commit/ebcdebc92a44855727f00d4ca4b8b7d5c7b078aa) | 2026-12-25 | 17:10:35 | 修复 Windows 下版本记录日期测试丢失 Git 配置的问题 |
 | [**v0.2.0**](https://github.com/wyduhd/GDGames/tree/v0.2.0) | [`b570dfb`](https://github.com/wyduhd/GDGames/commit/b570dfb995ec78d45023e9a6858c001fd7af2947) | 2026-12-25 | 17:08:50 | 启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单 |
 | [**v0.1.2**](https://github.com/wyduhd/GDGames/tree/v0.1.2) | [`b4e39c3`](https://github.com/wyduhd/GDGames/commit/b4e39c33f23f6e9225a344ef80db9d3bd3daaedc) | 2026-12-23 | 12:45:19 | 约定 AI 逐文件总结变更并自动提交、推送到 GitHub |
@@ -67,6 +68,17 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 ### 各版本变更清单
 
 <details open>
+<summary><strong>v0.2.2</strong>　明确「更新」拉取远端变更、「提交」推送本地成果</summary>
+
+| 文档或文件 | 操作 | 核心内容 |
+| --- | --- | --- |
+| [AI 协作入口](https://github.com/wyduhd/GDGames/blob/60d08d20a03fc5b522d4c83531b023734aca7ba5/AGENTS.md) | 更新 | 让新会话识别单独发送的更新和提交指令。 |
+| [开发规范](https://github.com/wyduhd/GDGames/blob/60d08d20a03fc5b522d4c83531b023734aca7ba5/docs/DEVELOPMENT_GUIDE.md) | 更新 | 明确更新只快进拉取，提交会推送，并规定分支分叉和未提交改动的处理方式。 |
+| [仓库首页](https://github.com/wyduhd/GDGames/blob/60d08d20a03fc5b522d4c83531b023734aca7ba5/README.md) | 更新 | 在跨设备协作说明中列出两条指令的用法。 |
+
+</details>
+
+<details>
 <summary><strong>v0.2.1</strong>　修复 Windows 下版本记录日期测试丢失 Git 配置的问题</summary>
 
 | 文档或文件 | 操作 | 核心内容 |
