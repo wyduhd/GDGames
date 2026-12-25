@@ -1,9 +1,9 @@
 """Exercise versioning in isolated repositories, never the working repository."""
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import history
 
@@ -80,8 +80,12 @@ class VersionHistoryTest(unittest.TestCase):
     def test_time_notes_and_escaping(self):
         Path("a.txt").write_text("hello", encoding="utf-8")
         git("add", "a.txt")
-        with patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2025-01-01T17:02:03Z"}):
-            git("commit", "-qm", "feat: <details> | A", "-m", "Change: a.txt | 示例 | 内容与依据")
+        # Restoring os.environ can drop empty Git config values on Windows.
+        subprocess.run(
+            ["git", "commit", "-qm", "feat: <details> | A", "-m", "Change: a.txt | 示例 | 内容与依据"],
+            env={**os.environ, "GIT_COMMITTER_DATE": "2025-01-01T17:02:03Z"},
+            check=True,
+        )
         block, _ = history.generate(URL)
         self.assertIn("2025-01-02 | 01:02:03", block)
         self.assertIn("&lt;details&gt; &#124; A", block)
