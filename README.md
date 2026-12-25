@@ -42,10 +42,11 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 
 <!-- versions:start -->
 
-**当前版本 [v0.2.0](https://github.com/wyduhd/GDGames/tree/v0.2.0)**
+**当前版本 [v0.2.1](https://github.com/wyduhd/GDGames/tree/v0.2.1)**
 
 | 版本 | 提交 | 提交日期 | 时间（UTC+8） | 变更主题 |
 | --- | --- | --- | --- | --- |
+| [**v0.2.1**](https://github.com/wyduhd/GDGames/tree/v0.2.1) | [`ebcdebc`](https://github.com/wyduhd/GDGames/commit/ebcdebc92a44855727f00d4ca4b8b7d5c7b078aa) | 2026-12-25 | 17:10:35 | 修复 Windows 下版本记录日期测试丢失 Git 配置的问题 |
 | [**v0.2.0**](https://github.com/wyduhd/GDGames/tree/v0.2.0) | [`b570dfb`](https://github.com/wyduhd/GDGames/commit/b570dfb995ec78d45023e9a6858c001fd7af2947) | 2026-12-25 | 17:08:50 | 启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单 |
 | [**v0.1.2**](https://github.com/wyduhd/GDGames/tree/v0.1.2) | [`b4e39c3`](https://github.com/wyduhd/GDGames/commit/b4e39c33f23f6e9225a344ef80db9d3bd3daaedc) | 2026-12-23 | 12:45:19 | 约定 AI 逐文件总结变更并自动提交、推送到 GitHub |
 | [**v0.1.1**](https://github.com/wyduhd/GDGames/tree/v0.1.1) | [`b3b3c3d`](https://github.com/wyduhd/GDGames/commit/b3b3c3d36006440003a6c69d4686c2eba4cbc552) | 2026-12-23 | 10:17:24 | 明确 Godot 问答约定和跨设备协作方式 |
@@ -64,6 +65,15 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 ### 各版本变更清单
 
 <details open>
+<summary><strong>v0.2.1</strong>　修复 Windows 下版本记录日期测试丢失 Git 配置的问题</summary>
+
+| 文档或文件 | 操作 | 核心内容 |
+| --- | --- | --- |
+| [版本记录测试](https://github.com/wyduhd/GDGames/blob/ebcdebc92a44855727f00d4ca4b8b7d5c7b078aa/.github/version-history/test_history.py) | 更新 | 仅为临时提交指定日期，保留 Windows 环境中值为空的 Git 配置，确保后续版本生成校验能正常运行。 |
+
+</details>
+
+<details>
 <summary><strong>v0.2.0</strong>　启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单</summary>
 
 | 文档或文件 | 操作 | 核心内容 |
