@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c02vqba3c7phs" path="res://graphics/player/player_tileset.png" id="2_hjaqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km82s"]
-size = Vector2(8, 9)
+size = Vector2(8, 7)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
 atlas = ExtResource("2_hjaqi")
@@ -111,7 +111,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1348969483]
-position = Vector2(0, -0.5)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_km82s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1634645664]
