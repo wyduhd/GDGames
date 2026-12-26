@@ -44,10 +44,11 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 
 <!-- versions:start -->
 
-**当前版本 [v0.2.2](https://github.com/wyduhd/GDGames/tree/v0.2.2)**
+**当前版本 [v0.3.0](https://github.com/wyduhd/GDGames/tree/v0.3.0)**
 
 | 版本 | 提交 | 提交日期 | 时间（UTC+8） | 变更主题 |
 | --- | --- | --- | --- | --- |
+| [**v0.3.0**](https://github.com/wyduhd/GDGames/tree/v0.3.0) | [`0057941`](https://github.com/wyduhd/GDGames/commit/0057941b0a336daa1a9e57326bfd8c3a8c0ac043) | 2026-12-26 | 22:16:39 | 为 P1&#95;Forgger 开启 Y 排序，加入箱子并调整场景碰撞 |
 | [**v0.2.2**](https://github.com/wyduhd/GDGames/tree/v0.2.2) | [`60d08d2`](https://github.com/wyduhd/GDGames/commit/60d08d20a03fc5b522d4c83531b023734aca7ba5) | 2026-12-25 | 17:51:43 | 明确「更新」拉取远端变更、「提交」推送本地成果 |
 | [**v0.2.1**](https://github.com/wyduhd/GDGames/tree/v0.2.1) | [`ebcdebc`](https://github.com/wyduhd/GDGames/commit/ebcdebc92a44855727f00d4ca4b8b7d5c7b078aa) | 2026-12-25 | 17:10:35 | 修复 Windows 下版本记录日期测试丢失 Git 配置的问题 |
 | [**v0.2.0**](https://github.com/wyduhd/GDGames/tree/v0.2.0) | [`b570dfb`](https://github.com/wyduhd/GDGames/commit/b570dfb995ec78d45023e9a6858c001fd7af2947) | 2026-12-25 | 17:08:50 | 启用 GitHub 自动版本记录并补齐 13 条历史提交的标签和中文清单 |
@@ -68,6 +69,19 @@ Git 会同步已提交并推送的规则、项目说明和实例。新会话需�
 ### 各版本变更清单
 
 <details open>
+<summary><strong>v0.3.0</strong>　为 P1&#95;Forgger 开启 Y 排序，加入箱子并调整场景碰撞</summary>
+
+| 文档或文件 | 操作 | 核心内容 |
+| --- | --- | --- |
+| [主场景](https://github.com/wyduhd/GDGames/blob/0057941b0a336daa1a9e57326bfd8c3a8c0ac043/GDProjects/P1_Forgger/forgger/scene/game.tscn) | 更新 | 将 Objects 和车辆生成点容器改为 Node2D，在 Objects 开启 Y 排序并加入箱子，锁定背景、边界和生成点，设置边界层及终点检测掩码。 |
+| [箱子](https://github.com/wyduhd/GDGames/blob/0057941b0a336daa1a9e57326bfd8c3a8c0ac043/GDProjects/P1_Forgger/forgger/scene/box.tscn) | 新增 | 使用 box1 贴图和 10×6 矩形碰撞形状创建静态障碍物。 |
+| [车辆](https://github.com/wyduhd/GDGames/blob/0057941b0a336daa1a9e57326bfd8c3a8c0ac043/GDProjects/P1_Forgger/forgger/scene/car.tscn) | 更新 | 将车辆放到 Car 层，仅检测 Player 层的物体。 |
+| [玩家](https://github.com/wyduhd/GDGames/blob/0057941b0a336daa1a9e57326bfd8c3a8c0ac043/GDProjects/P1_Forgger/forgger/scene/player.tscn) | 更新 | 将碰撞框由 8×9 缩至 8×7，中心下移 2 像素。 |
+| [树木](https://github.com/wyduhd/GDGames/blob/0057941b0a336daa1a9e57326bfd8c3a8c0ac043/GDProjects/P1_Forgger/forgger/scene/tree.tscn) | 更新 | 将碰撞框由 12×8 增至 12×14，中心上移 8 像素。 |
+
+</details>
+
+<details>
 <summary><strong>v0.2.2</strong>　明确「更新」拉取远端变更、「提交」推送本地成果</summary>
 
 | 文档或文件 | 操作 | 核心内容 |
